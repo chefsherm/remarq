@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8080:8080"
+    environment:
+      - CORS_ORIGINS=http://localhost:3000
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+    command: sh -c "npm install && npm run dev -- -H 0.0.0.0 -p 3000"
+    depends_on:
+      - backend
+

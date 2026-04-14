@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+  <!-- Unique reverse-DNS label for this job -->
+  <key>Label</key>
+  <string>com.cc-voice-comments.pull-connections</string>
+
+  <!-- Run at 06:00 AM every day -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>6</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <!--
+    The shell command to run.
+    We call bash -c so that `source` works and PATH is sane.
+  -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>
+      cd /Users/michaelsherman/cc-voice-comments/backend
+      source .venv/bin/activate
+      python -m scripts.pull_connections
+    </string>
+  </array>
+
+  <!-- Stdout / stderr both go here -->
+  <key>StandardOutPath</key>
+  <string>/tmp/cc-pull-connections.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/cc-pull-connections.log</string>
+
+  <!-- Run even if it was missed (e.g. laptop was asleep) -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <!-- Keep trying if the job exits with an error -->
+  <key>KeepAlive</key>
+  <false/>
+
+  <!-- Give the process time to finish before force-killing -->
+  <key>TimeOut</key>
+  <integer>300</integer>
+
+  <!-- Inherit the login-session environment (needed for gcloud ADC) -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/michaelsherman</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+</dict>
+</plist>
